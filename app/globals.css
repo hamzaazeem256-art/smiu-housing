@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8ff;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #070b17;
+    --foreground: #e2e8f0;
+  }
+}
+
+body {
+  background: radial-gradient(circle at top left, #e0e7ff 0%, #eef2ff 30%, var(--background) 70%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-indigo-100/80 bg-white/90 shadow-md shadow-indigo-100/70 backdrop-blur-sm;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-slate-900;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-2 font-medium text-white shadow-sm transition hover:from-indigo-500 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .table-shell {
+    @apply overflow-x-auto rounded-2xl border border-indigo-100/80 bg-white/90 p-4 shadow-md shadow-indigo-100/60 backdrop-blur-sm;
+  }
+
+  .table-base {
+    @apply min-w-[560px] w-full text-left text-sm;
+  }
+
+  .table-head {
+    @apply border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500;
+  }
+}
